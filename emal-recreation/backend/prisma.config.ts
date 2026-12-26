@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import { isAbsolute, resolve } from 'node:path';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
 
-const rawUrl = env('DATABASE_URL');
+const rawUrl = process.env.DATABASE_URL || 'file:./data/emal.db';
 const rawPath = rawUrl.startsWith('file:') ? rawUrl.slice(5) : '';
 const datasourceUrl = rawPath && !isAbsolute(rawPath) && !/^[A-Za-z]:[\\/]/.test(rawPath)
   ? `file:${resolve(process.cwd(), rawPath).replaceAll('\\', '/')}`
