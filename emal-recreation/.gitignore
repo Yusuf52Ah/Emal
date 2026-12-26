@@ -1,0 +1,6 @@
+node_modules/
+frontend/dist/
+backend/dist/
+backend/.env
+backend/data/*.db
+backend/data/admin-access.txt

@@ -1,0 +1,5 @@
+data/*.db
+data/admin-access.txt
+.env
+src/generated/
+dist/

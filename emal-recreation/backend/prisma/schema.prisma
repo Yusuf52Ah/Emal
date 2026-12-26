@@ -1,0 +1,77 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Category {
+  id       String    @id
+  name     String
+  title    String
+  position Int
+  services Service[]
+}
+
+model Service {
+  id          String   @id
+  categoryId  String
+  name        String
+  shortName   String
+  description String
+  price       Int
+  image       String
+  position    Int
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, position])
+  @@index([categoryId, position])
+}
+
+model Appointment {
+  id           String   @id
+  requestId    String   @unique
+  requestHash  String
+  name         String
+  phone        String
+  directionId  String
+  preferredDate String
+  doctorId     String   @default("")
+  consent      Int      @default(1)
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Doctor {
+  id         String @id
+  firstName  String
+  lastName   String
+  specialty  String
+  experience Int
+  note       String
+  position   Int
+}
+
+model Admin {
+  id           String         @id
+  username     String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  sessions     AdminSession[]
+}
+
+model AdminSession {
+  id        String   @id
+  tokenHash String   @unique
+  adminId   String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
