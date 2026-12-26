@@ -5,7 +5,7 @@ import fallbackCatalog from './data/catalog.json';
 import LanguageMenu from './LanguageMenu';
 import { dollarsFromRubles, rublesFromDollars, RUB_PER_USD } from './currency';
 
-const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:3001').replace(/\/+$/, '');
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 type Tab = 'appointments' | 'prices' | 'doctors';
 type Service = { id: string; name: string; price: number };
 type Category = { id: string; name: string; title: string; services: Service[] };

@@ -6,7 +6,7 @@ import LanguageMenu from './LanguageMenu';
 import { formatDollarsFromRubles, RUB_PER_USD } from './currency';
 
 const AdminApp = lazy(() => import('./AdminApp'));
-const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:3001').replace(/\/+$/, '');
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 type Service = { id: string; name: string; shortName: string; description: string; price: number; image: string };
 type Category = { id: string; name: string; title: string; services: Service[] };
 type Doctor = { id: string; firstName: string; lastName: string; specialty: string; experience: number; note: string };

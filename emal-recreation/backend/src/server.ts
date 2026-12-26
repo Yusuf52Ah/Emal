@@ -14,9 +14,26 @@ import { normalizePhone, validPreferredDate } from './validation.js';
 mkdirSync(resolve('data'), { recursive: true });
 const adapter = new PrismaBetterSqlite3({ url: databaseUrl() });
 const prisma = new PrismaClient({ adapter });
-const allowedOrigins = (process.env.FRONTEND_ORIGINS ?? 'http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173')
+const configuredOrigins = (process.env.FRONTEND_ORIGINS ?? 'http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173')
   .split(',').map((origin) => origin.trim()).filter(Boolean);
+const deploymentOrigins = [process.env.VERCEL_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]
+  .filter((host): host is string => !!host)
+  .map((host) => host.startsWith('http://') || host.startsWith('https://') ? host : `https://${host}`);
+const allowedOrigins = [...new Set([...configuredOrigins, ...deploymentOrigins])];
 const app = Fastify({ bodyLimit: 4096, logger: true });
+
+function requestOriginAllowed(request: FastifyRequest) {
+  const origin = request.headers.origin;
+  if (!origin || allowedOrigins.includes(origin)) return true;
+  try {
+    const parsedOrigin = new URL(origin);
+    const forwardedHost = request.headers['x-forwarded-host'];
+    const requestHost = (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost)?.split(',')[0]?.trim() || request.headers.host;
+    return !!requestHost && parsedOrigin.host.toLowerCase() === requestHost.toLowerCase();
+  } catch {
+    return false;
+  }
+}
 
 await app.register(cookie);
 await app.register(cors, {
@@ -67,8 +84,7 @@ async function sessionFor(request: FastifyRequest) {
 }
 
 async function requireAdmin(request: FastifyRequest, reply: FastifyReply) {
-  const origin = request.headers.origin;
-  if (origin && !allowedOrigins.includes(origin)) {
+  if (!requestOriginAllowed(request)) {
     reply.code(403).send({ error: 'Недопустимый источник запроса' });
     return null;
   }
@@ -161,8 +177,7 @@ app.post('/api/admin/login', {
   config: { rateLimit: { max: 5, timeWindow: '1 minute' } },
 }, async (request, reply) => {
   reply.header('Cache-Control', 'no-store');
-  const origin = request.headers.origin;
-  if (origin && !allowedOrigins.includes(origin)) return reply.code(403).send({ error: 'Недопустимый источник запроса' });
+  if (!requestOriginAllowed(request)) return reply.code(403).send({ error: 'Недопустимый источник запроса' });
   const body = (request.body ?? {}) as Record<string, unknown>;
   const username = typeof body.username === 'string' ? body.username.trim() : '';
   const password = typeof body.password === 'string' ? body.password : '';
