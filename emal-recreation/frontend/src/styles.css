@@ -20,6 +20,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .wordmark { display: inline-flex; align-items: flex-start; color: var(--paper); font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
 .wordmark sup { position: static; margin: -2px 0 0 2px; font-size: 12px; line-height: 1; letter-spacing: 0; vertical-align: baseline; }
 .site-header { position: absolute; z-index: 10; inset: 0 0 auto; height: 80px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; color: var(--paper); }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.language-menu { position: relative; z-index: 20; flex: 0 0 auto; }
+.language-trigger { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 9px; padding: 0 11px; border: 1px solid rgb(255 255 255 / 28%); border-radius: 999px; color: #fff; background: rgb(255 255 255 / 8%); cursor: pointer; font: inherit; font-size: 12px; line-height: 1; transition: background-color 160ms ease, border-color 160ms ease; }
+.language-trigger:hover, .language-trigger[aria-expanded="true"] { border-color: rgb(255 255 255 / 50%); background: rgb(255 255 255 / 15%); }
+.language-trigger:focus-visible, .language-option:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.language-chevron { flex: 0 0 auto; transition: transform 160ms ease; }
+.language-chevron.open { transform: rotate(180deg); }
+.language-options { position: absolute; top: calc(100% + 8px); right: 0; display: grid; width: 150px; gap: 2px; padding: 5px; border: 1px solid #e7e9ed; border-radius: 10px; background: #fff; box-shadow: 0 12px 32px rgb(12 20 32 / 22%); }
+.language-option { display: flex; min-height: 37px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 10px; border: 0; border-radius: 6px; color: #25282d; background: transparent; cursor: pointer; font: inherit; font-size: 12px; text-align: left; transition: background-color 120ms ease; }
+.language-option:hover { background: #f2f4f6; }
+.language-option.selected { color: #07599a; background: #edf6fc; font-weight: 600; }
+.language-option:focus-visible { outline-color: #1676bd; }
 .top-nav { display: none; align-items: center; gap: 24px; margin-left: 60px; }
 .top-nav a { color: rgb(241 241 241 / 75%); font-size: 12px; transition: color 180ms ease; }
 .top-nav a:hover { color: #fff; }
@@ -228,6 +240,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .admin-wordmark sup { position: static; margin: -3px 0 0 2px; font-size: 12px; line-height: 1; letter-spacing: 0; vertical-align: baseline; }
 .admin-mobile-head > span { flex: 1; color: #626262; font-size: 11px; text-align: right; }
 .admin-mobile-head > button { display: grid; width: 34px; height: 34px; place-items: center; border: 0; background: transparent; }
+.language-menu-admin .language-trigger { border-color: #d9dde2; color: #272b30; background: #fff; }
+.language-menu-admin .language-trigger:hover, .language-menu-admin .language-trigger[aria-expanded="true"] { border-color: #aeb5bd; background: #f7f8f9; }
+.language-menu-admin .language-trigger:focus-visible { outline-color: #1676bd; }
+.language-menu-admin .language-options { box-shadow: 0 12px 30px rgb(12 20 32 / 14%); }
+.language-menu-admin .language-option:focus-visible { outline-color: #1676bd; }
+.admin-login-card > .language-menu-admin { display: flex; justify-content: flex-end; margin-top: -30px; margin-bottom: 4px; }
+.admin-side-bottom > .language-menu-admin { margin-bottom: 6px; }
 .admin-nav.mobile { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid #e5e6e7; background: #fff; }
 .admin-nav button { display: flex; min-height: 42px; flex: 0 0 auto; align-items: center; gap: 12px; padding: 0 14px; border: 0; border-radius: 6px; color: #555; background: transparent; cursor: pointer; font-size: 12px; }
 .admin-nav button.selected { color: #245276; background: #eaf3fa; }
@@ -425,7 +444,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 380px) {
   .site-header { padding-right: 18px; padding-left: 18px; }
   .page-pad { padding-right: 20px; padding-left: 20px; }
-  .header-book { gap: 8px; }
+  .header-actions { gap: 8px; }
+  .header-book { gap: 5px; font-size: 10px; }
   .hero-title { font-size: 17vw; }
   .services-title-row h2 { font-size: 42px; }
   .section-heading h2 { font-size: 42px; }

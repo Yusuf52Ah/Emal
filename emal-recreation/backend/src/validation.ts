@@ -8,6 +8,7 @@ export function moscowToday(now = new Date()): string {
 
 export function normalizePhone(value: string): string | null {
   const digits = value.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('998')) return `+${digits}`;
   if (digits.length !== 11 || !['7', '8'].includes(digits[0] ?? '')) return null;
   return `+7${digits.slice(1)}`;
 }
