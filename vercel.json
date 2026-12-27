@@ -12,6 +12,10 @@
   },
   "rewrites": [
     {
+      "source": "/admin",
+      "destination": { "service": "frontend", "path": "/" }
+    },
+    {
       "source": "/api/(.*)",
       "destination": { "service": "backend" }
     },
