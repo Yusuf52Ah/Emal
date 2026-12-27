@@ -7,14 +7,16 @@
     },
     "frontend": {
       "root": "emal-recreation/frontend/",
-      "framework": "vite"
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/admin",
+          "destination": "/index.html"
+        }
+      ]
     }
   },
   "rewrites": [
-    {
-      "source": "/admin",
-      "destination": { "service": "frontend", "path": "/" }
-    },
     {
       "source": "/api/(.*)",
       "destination": { "service": "backend" }
